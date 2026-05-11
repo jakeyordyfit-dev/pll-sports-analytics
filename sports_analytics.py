@@ -1,0 +1,13 @@
+import pandas as pd
+df = pd.read_csv("C:/Users/Jake/Desktop/pll-team-stats.csv")
+print(df.head())
+print("=== PLL TEAM ANALYSIS ===")
+print("")
+print("The PLL averages " + str(round(df["scores_for"].mean())) + " goals per season")
+print("=== PLL TOP SHOOTING TEAMS ===")
+print("")
+print(df[["team", "season", "shots"]].sort_values("shots", ascending=False))
+print("=== Shot Efficiency Rankings ===")
+print("")
+df["shot_efficiency"] = round((df["scores_for"] / df["shots"])*100, 1)
+print(df[["team", "season", "shot_efficiency"]].sort_values("shot_efficiency", ascending=False))
